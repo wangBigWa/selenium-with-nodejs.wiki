@@ -100,4 +100,38 @@ http://chromedriver.storage.googleapis.com/index.html chrome 浏览器驱动的�
 
 `}`
 
+二、获取属性值
+1. 获取浏览器属性
+   a. 获取页面源代码 driver.getPageSource();
+   b. 获取页面标题 driver.getTitle();
+   c. 获取当前页面URL  driver.getCurrentUrl();
+2. 获取元素属性
+   这里的element，是通过findElements或者findElement获得的页面元素；
+   a. 获取元素中没有隐藏的文字  element.getText();
+   注：
+     ① 隐藏的文字指的是不在页面可视区域的文字，比如有一个div，里面的文字是“我是中国人”，但在可视区域的只有“我是”，那么getText只能取到“我是”两个字。
+     ② 假如element是<div id=”app”><span><a>哈哈</a><a>我也是a</a></span></div>这样的结构，给这个div使用getText方法，也可以获得值，“哈哈 我也是a”
+   b. 返回标签名称 element.getTagName();
+   c. 获取服务器给这个element分配的不透明Id  element.getId();
+      类似1d287ebf-c353-4f21-a1d9-ce035eba88ce
+   d. 获取元素css值，必传参数，若不传返回空字符串 element.getCssValue(‘z-index’);
+   e. 获取元素属性值，必传参数，若不传会报错 element.getAttribute(‘class’);
+   f. 获取元素的宽高以及左上角的x，y坐标 element.getRect();
+
+三、浏览器操作
+1. 截图
+driver.takeScreenShot(); 获取屏幕截图，返回图片的Base64格式。如果需要截取部分，使用gm等库操作即可。具体例子参见index.js screenShot() 方法
+2. 浏览器最大化
+driver.manage().window().maximize();
+3. 浏览器最小化
+driver.manage().window().minimize();
+4. 前进 具体例子见index.js  navigate()方法
+Driver.navigate().forward()
+5. 后退
+Driver.navigate().back()
+6. 刷新页面
+Driver.navigate().refresh()
+7. 跳转到
+Driver.navigate().to(‘http://www.baidu.com’);
+
 
