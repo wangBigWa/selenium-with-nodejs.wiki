@@ -35,6 +35,7 @@ http://chromedriver.storage.googleapis.com/index.html chrome 浏览器驱动的�
 
 `example();`
 
+* **打开控制台，跳转到当前项目所在目录，输入命令node index.js 执行脚本即可**
 * 该脚本中，首先引用了selenium-webdriver，创建Builder的实例，通过.forBrowser指定浏览器类型，如果没有相应的浏览器驱动，执行时会报错。.build()方法执行，打开浏览器。
 * 由于js是异步编程，所以它通过promise实现异步操作的相应，但这样让代码比较不好理解，所以我们可以使用es6的async/await写法，避免很多的回调的编写
 * 我们定义了一个async函数，在里面进行异步操作前，写上await关键字，代码会在这一行执行时等待，执行完才进行下一步操作。以后我们的用例，就可以写成这样一个个的方法。
@@ -154,3 +155,6 @@ Driver.navigate().refresh()
 7. 跳转到
 Driver.navigate().to(‘http://www.baidu.com’);
 
+四、表单操作
+1. input 输入内容 element.sendKeys('要输入的内容');
+参见例子 index.js login()方法
