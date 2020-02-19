@@ -135,26 +135,50 @@ http://chromedriver.storage.googleapis.com/index.html chrome 浏览器驱动的�
 
 三、浏览器操作
 1. 截图
-driver.takeScreenShot(); 获取屏幕截图，返回图片的Base64格式。如果需要截取部分，使用gm等库操作即可。具体例子参见index.js screenShot() 方法
+
+driver.takeScreenShot(); 获取屏幕截图，返回图片的Base64格式。如果需要截取部分，使用gm等库操作即可。**具体例子参见index.js screenShot() 方法**
 
 2. 浏览器最大化
+
 driver.manage().window().maximize();
 
 3. 浏览器最小化
+
 driver.manage().window().minimize();
 
-4. 前进 具体例子见index.js  navigate()方法
+4. 前进 **具体例子见index.js  navigate()方法**
+
 Driver.navigate().forward()
 
 5. 后退
+
 Driver.navigate().back()
 
 6. 刷新页面
+
 Driver.navigate().refresh()
 
 7. 跳转到
+
 Driver.navigate().to(‘http://www.baidu.com’);
 
 四、表单操作
 1. input 输入内容 element.sendKeys('要输入的内容');
-参见例子 index.js login()方法
+**参见例子 index.js login()方法**
+2. radio radio组件实际是多个type="radio"的 input，找到相应的标签，element.click()即可
+3. select select组件的操作比较麻烦，selenium对此专门封装了一个类可以使用，具体参见文章 https://blog.csdn.net/huilan_same/article/details/52246012
+
+我会着重讲一下ant框架下，Input、Select、Radio组件的操作:
+* ant的表单，每一个表单项，被包裹在类名为.ant-form-item的div下，label的类名为'.col-1'，输入部分的类名为'.col-2'，所以通过 let items = driver.findElements(By.css('.col-2'))，我们可以拿到所有的表单项对应的dom的数组
+* 假如第一个表单项是input，第二个是select，第三个是radio
+* Input组件，其本质就是一个input框，我们找到第一个表单项中的input元素，给其写入值即可
+
+`let couponNameEl = await items[0].findElement(By.css('input'));`
+
+`await couponNameEl.sendKeys('超级无敌优惠券');`
+* Select组件，ant是通过div自己实现的，所以无法使用selenium自带的select类。ant的Select由select框（.ant-select-selection的span）和select下拉项（.ant-select-dropdown-menu的ul）组成，框常在，但下拉项的DOM随着用户点击创建或者销毁。所以我们的操作应该是，先点击select框，然后等待下拉项的DOM产生（使用until方法），再找到对应的下拉项，点击（element.click()）即可。**代码见index.js formOperate()方法**
+* Radio组件，选项列表的类名为.ant-radio-group，每一项包裹在label标签下，由于ant的封装，点击这个label即可选中
+
+`let couponTypeEl = await items[2].findElements(By.css('.ant-radio-group label'));`
+
+`await couponTypeEl[1].click();`
