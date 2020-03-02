@@ -12,7 +12,7 @@ Selenium是一个中间层，它接收用户的操作指令，然后再通过浏
 http://chromedriver.storage.googleapis.com/index.html chrome 浏览器驱动的下载地址，根据自己当前浏览器版本，选择合适的驱动文件下载使用
 
 使用方法：
-1. 将驱动文件和自动化测试脚本放在同一个目录下即可
+1. 将驱动文件和自动化测试脚本放在同一个目录下即可，如果集成了jest库，则将驱动文件放在根目录即可
 2. 配置系统环境变量
 3. 通过代码指定驱动路径
 
@@ -40,6 +40,8 @@ http://chromedriver.storage.googleapis.com/index.html chrome 浏览器驱动的�
 * 由于js是异步编程，所以它通过promise实现异步操作的相应，但这样让代码比较不好理解，所以我们可以使用es6的async/await写法，避免很多的回调的编写
 * 我们定义了一个async函数，在里面进行异步操作前，写上await关键字，代码会在这一行执行时等待，执行完才进行下一步操作。以后我们的用例，就可以写成这样一个个的方法。
 * 上面的例子实现的功能是：打开浏览器，最大化，跳转到http://www.htmimi.com/index.aspx。
+
+### 关于api的所有的例子，都放在根目录的index.js文件中
 
 ## 常用API
 一、 元素定位
